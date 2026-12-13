@@ -1,0 +1,214 @@
+{
+  "name": "china-lending-developing-countries",
+  "title": "China's Lending to Developing Countries: Loans, Repayments and Debt",
+  "description": "What low- and middle-income countries borrowed from China and paid back each year since 1970, country by country and for groups, with the same figures for all creditors for comparison. Net lending from China peaked at $22 billion in 2018 and turned negative again in 2022: in 2025 borrowers repaid $8 billion more in principal than they received in new Chinese loans, and paid $6 billion in interest on top.",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0 (World Bank Open Data terms)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "World Bank, International Debt Statistics (IDS), public and publicly guaranteed external debt by creditor, via the World Bank API (source 6)",
+      "path": "https://datacatalog.worldbank.org/search/dataset/0038015/International-Debt-Statistics"
+    },
+    {
+      "title": "World Bank API, IDS series DT.DIS/AMT/INT/NFL/DOD.DPPG.CD by counterpart area (China = 730)",
+      "path": "https://api.worldbank.org/v2/sources/6/series?format=json"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-13"
+  },
+  "resources": [
+    {
+      "name": "by-country",
+      "path": "data/by-country.csv",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "World Bank country or group code"
+          },
+          {
+            "name": "country",
+            "type": "string"
+          },
+          {
+            "name": "creditor",
+            "type": "string",
+            "description": "China, or All creditors"
+          },
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "disbursements_usd",
+            "type": "integer",
+            "description": "New loan money paid out to the borrower in the year, current US$"
+          },
+          {
+            "name": "principal_repayments_usd",
+            "type": "integer",
+            "description": "Principal repaid by the borrower in the year, current US$"
+          },
+          {
+            "name": "interest_paid_usd",
+            "type": "integer",
+            "description": "Interest paid by the borrower in the year, current US$"
+          },
+          {
+            "name": "net_flows_usd",
+            "type": "integer",
+            "description": "Disbursements minus principal repayments, current US$ (excludes interest)"
+          },
+          {
+            "name": "debt_stock_usd",
+            "type": "integer",
+            "description": "Debt outstanding at the end of the year, current US$"
+          }
+        ],
+        "primaryKey": [
+          "country_code",
+          "creditor",
+          "year"
+        ]
+      }
+    },
+    {
+      "name": "by-group",
+      "path": "data/by-group.csv",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "World Bank country or group code"
+          },
+          {
+            "name": "country",
+            "type": "string"
+          },
+          {
+            "name": "creditor",
+            "type": "string",
+            "description": "China, or All creditors"
+          },
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "disbursements_usd",
+            "type": "integer",
+            "description": "New loan money paid out to the borrower in the year, current US$"
+          },
+          {
+            "name": "principal_repayments_usd",
+            "type": "integer",
+            "description": "Principal repaid by the borrower in the year, current US$"
+          },
+          {
+            "name": "interest_paid_usd",
+            "type": "integer",
+            "description": "Interest paid by the borrower in the year, current US$"
+          },
+          {
+            "name": "net_flows_usd",
+            "type": "integer",
+            "description": "Disbursements minus principal repayments, current US$ (excludes interest)"
+          },
+          {
+            "name": "debt_stock_usd",
+            "type": "integer",
+            "description": "Debt outstanding at the end of the year, current US$"
+          }
+        ],
+        "primaryKey": [
+          "country_code",
+          "creditor",
+          "year"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "china-net-lending",
+      "title": "China's net lending to developing countries boomed, then turned negative again in 2022",
+      "resources": [
+        "by-group"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": "datum.country_code == 'LMY' && datum.creditor == 'China' && datum.year >= 2000"
+          },
+          {
+            "calculate": "datum.net_flows_usd / 1e9",
+            "as": "bn"
+          }
+        ],
+        "mark": {
+          "type": "bar"
+        },
+        "encoding": {
+          "x": {
+            "field": "year",
+            "type": "ordinal",
+            "axis": {
+              "title": null,
+              "labelAngle": 0,
+              "values": [
+                2000,
+                2005,
+                2010,
+                2015,
+                2020,
+                2025
+              ]
+            }
+          },
+          "y": {
+            "field": "bn",
+            "type": "quantitative",
+            "axis": {
+              "title": "Net lending from China, US$ billion"
+            }
+          },
+          "color": {
+            "condition": {
+              "test": "datum.bn < 0",
+              "value": "#c2410c"
+            },
+            "value": "#1d4ed8"
+          }
+        },
+        "config": {
+          "view": {
+            "stroke": null
+          },
+          "axis": {
+            "labelFontSize": 12,
+            "titleFontSize": 12,
+            "labelColor": "#555555",
+            "titleColor": "#555555",
+            "gridColor": "#e5e5e5"
+          }
+        }
+      }
+    }
+  ],
+  "status": "structured"
+}
