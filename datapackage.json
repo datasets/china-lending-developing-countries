@@ -170,14 +170,7 @@
             "axis": {
               "title": null,
               "labelAngle": 0,
-              "values": [
-                2000,
-                2005,
-                2010,
-                2015,
-                2020,
-                2025
-              ]
+              "labelExpr": "datum.value % 5 == 0 ? datum.value : ''"
             }
           },
           "y": {
