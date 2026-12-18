@@ -1,7 +1,7 @@
 {
   "name": "china-lending-developing-countries",
   "title": "China's Lending to Developing Countries: Loans, Repayments and Debt",
-  "description": "What low- and middle-income countries borrowed from China and paid back each year since 1970, country by country and for groups, with the same figures for all creditors for comparison. Net lending from China peaked at $22 billion in 2018 and turned negative again in 2022: in 2025 borrowers repaid $8 billion more in principal than they received in new Chinese loans, and paid $6 billion in interest on top.",
+  "description": "Net lending from China to developing countries peaked at $22 billion in 2018 and turned negative again in 2022: in 2025 borrowers repaid $8 billion more in principal than they received in new Chinese loans, and paid $6 billion in interest on top. What low- and middle-income countries borrowed from China and paid back each year since 1970, country by country and for groups, with the same figures for all creditors, from the World Bank.",
   "licenses": [
     {
       "name": "CC-BY-4.0",
@@ -183,9 +183,9 @@
           "color": {
             "condition": {
               "test": "datum.bn < 0",
-              "value": "#c2410c"
+              "value": "#111827"
             },
-            "value": "#1d4ed8"
+            "value": "#8b929d"
           }
         },
         "config": {

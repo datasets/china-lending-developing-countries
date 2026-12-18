@@ -1,4 +1,4 @@
-How much low- and middle-income countries borrowed from China, and paid back, every year since 1970: new loans paid out, principal repaid, interest paid, net flows and debt outstanding, for about 120 countries (119 low- and middle-income countries, plus Guyana) and for regional and income groups, with the same figures for all creditors for comparison. From the World Bank's International Debt Statistics.
+Net lending from China to developing countries peaked at $22 billion in 2018 and turned negative again in 2022: in 2025 borrowers repaid $8 billion more in principal than they received in new Chinese loans, and paid $6 billion in interest on top. How much low- and middle-income countries borrowed from China, and paid back, every year since 1970: new loans paid out, principal repaid, interest paid, net flows and debt outstanding, for about 120 countries (119 low- and middle-income countries, plus Guyana) and for regional and income groups, with the same figures for all creditors for comparison. From the World Bank's International Debt Statistics.
 
 ## What stands out
 
